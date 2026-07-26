@@ -88,33 +88,24 @@
 
 ## 项目结构
 
+
+```text
 fastapi_demo
 
-├── config # 配置管理
-│
-├── models # 数据库模型
-│
-├── schemas # Pydantic数据模型
-│
-├── routers # API路由
-│
-├── services # 业务逻辑层
-│
-├── utils # 工具类
-│
-├── tests # 测试代码
-│
-├── Dockerfile # Docker镜像配置
-│
-├── docker-compose.yml # Docker服务编排
-│
-├── database.py # 数据库连接
-│
-├── main.py # 项目入口
-│
-├── requirements.txt # 项目依赖
-│
-└── .env # 环境变量配置
+├── config
+├── images
+├── models
+├── schemas
+├── routers
+├── services
+├── utils
+├── tests
+├── Dockerfile
+├── docker-compose.yml
+├── database.py
+├── main.py
+└── requirements.txt
+```
 
 
 
@@ -128,7 +119,7 @@ fastapi_demo
 
 ## 本地运行
 
-## 1. 克隆项目
+1. 克隆项目
 
 
 ```bash
@@ -138,20 +129,24 @@ git clone https://github.com/lyc43/fastapi-school-system.git
 cd fastapi-school-system
 
 
-## 2. 创建虚拟环境
+2. 创建虚拟环境
 
 Windows:
 
+```bash
 python -m venv venv
+```
 
 激活环境：
 
+```bash
 venv\Scripts\activate
+```
 
-## 3. 安装依赖
+3. 安装依赖
 pip install -r requirements.txt
 
-## 4. 配置环境变量
+4. 配置环境变量
 
 创建 .env 文件：
 
@@ -166,7 +161,7 @@ MYSQL_USER=root
 MYSQL_PASSWORD=123456
 MYSQL_DB=school_db
 
-## 5. 启动项目
+5. 启动项目
 uvicorn main:app --reload
 
 访问：
@@ -182,22 +177,35 @@ Docker部署
 
 启动：
 
+```bash
 docker compose up --build
+```
 
 启动成功后：
 
+查看运行状态：
+
+```bash
+docker compose ps
+```
+
 FastAPI:
 
+```
 http://127.0.0.1:8000
+```
 
 Swagger接口文档：
 
+```
 http://127.0.0.1:8000/docs
+```
 
 停止服务：
 docker compose down
 
 Docker架构
+
         Client
 
           |
@@ -243,11 +251,12 @@ POST
 
 请求：
 
+```json
 {
     "username": "test",
     "password": "123456"
 }
-
+```
 用户登录
 
 POST
@@ -268,20 +277,15 @@ GET
 需要：
 Authorization: Bearer token
 
-## 项目特点
-基于 FastAPI 构建高性能异步 Web API
-使用 JWT 实现无状态身份认证
-使用 RBAC 思想实现权限控制
-使用 SQLAlchemy 管理数据库操作
-使用 Docker 完成生产环境部署
-使用 Pytest 保证接口稳定性
 
-## 后续优化方向:
-增加 Redis 缓存
-增加日志持久化
-增加接口限流
-增加 CI/CD 自动部署
-增加 Vue 管理后台
+## 项目截图
+
+### Swagger API 文档
+![Swagger](images/swagger.png)
+### Docker启动日志
+
+![Docker Running](images/docker.png)
+
 
 ## Author
-babu
+babu (GitHub: lyc43)
