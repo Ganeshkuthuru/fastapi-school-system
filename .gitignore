@@ -11,6 +11,7 @@ venv/
 
 # 环境变量
 .env
+.env.test
 
 
 # Pytest缓存
@@ -30,3 +31,5 @@ logs/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+

@@ -1,13 +1,12 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
 
 
 class Settings(BaseSettings):
 
-    # JWT
     SECRET_KEY: str
     ALGORITHM: str = "HS256"
 
-    # 数据库
     MYSQL_HOST: str
     MYSQL_USER: str
     MYSQL_PASSWORD: str
@@ -15,7 +14,10 @@ class Settings(BaseSettings):
     MYSQL_PORT: int = 3306
 
     model_config = SettingsConfigDict(
-        env_file=".env"
+        env_file=os.getenv(
+            "ENV_FILE",
+            ".env"
+        )
     )
 
 

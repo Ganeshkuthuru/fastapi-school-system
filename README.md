@@ -1,4 +1,5 @@
 # FastAPI School Management System
+# FastAPI 学校管理系统
 
 基于 FastAPI 开发的学校管理系统后台项目。
 
@@ -126,7 +127,10 @@ fastapi_demo
 git clone https://github.com/lyc43/fastapi-school-system.git
 ```
 进入项目目录：
+
+```bash
 cd fastapi-school-system
+```
 
 
 2. 创建虚拟环境
@@ -144,7 +148,10 @@ venv\Scripts\activate
 ```
 
 3. 安装依赖
+
+```bash
 pip install -r requirements.txt
+```
 
 4. 配置环境变量
 
@@ -162,7 +169,10 @@ MYSQL_PASSWORD=123456
 MYSQL_DB=school_db
 
 5. 启动项目
+
+```bash
 uvicorn main:app --reload
+```
 
 访问：
 
@@ -171,7 +181,8 @@ http://127.0.0.1:8000
 接口文档：
 
 http://127.0.0.1:8000/docs
-Docker部署
+
+## Docker部署
 
 项目支持 Docker Compose 一键启动。
 
@@ -202,13 +213,15 @@ http://127.0.0.1:8000/docs
 ```
 
 停止服务：
+
+```bash
 docker compose down
+```
 
 Docker架构
 
+```text
         Client
-
-          |
 
           |
 
@@ -216,17 +229,18 @@ Docker架构
 
           |
 
-          |
-
     MySQL Container
+```
 
 
 包含：
 
-fastapi_school
+fastapi_school,
 school_mysql
 
 ## 测试
+
+当前测试环境使用本地 MySQL。
 
 运行测试：
 pytest
@@ -236,11 +250,11 @@ pytest
 
 测试覆盖：
 
-用户注册测试
-登录测试
-JWT认证测试
-权限测试
-学校CRUD测试
+- 用户注册
+- 登录认证
+- JWT鉴权
+- 权限控制
+- 学校CRUD
 
 ## API 示例
 
@@ -272,7 +286,7 @@ POST
 获取学校列表
 
 GET
-/school
+/school/list
 
 需要：
 Authorization: Bearer token
@@ -285,6 +299,15 @@ Authorization: Bearer token
 ### Docker启动日志
 
 ![Docker Running](images/docker.png)
+
+
+## 项目亮点
+
+- 使用 JWT 实现无状态身份认证
+- 使用 bcrypt 对用户密码进行加密存储
+- 使用 SQLAlchemy ORM 管理数据库操作
+- 使用 Docker Compose 统一开发环境
+- 使用 pytest 对核心业务接口进行测试
 
 
 ## Author

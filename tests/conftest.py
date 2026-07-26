@@ -1,3 +1,7 @@
+import os
+
+os.environ["ENV_FILE"] = ".env.test"
+
 import pytest
 
 from fastapi.testclient import TestClient
