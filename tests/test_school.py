@@ -109,35 +109,6 @@ def test_update_school(client):
 
     assert response.json()["data"]["name"] == "修改后大学"
 
-    def test_delete_school(client):
-        token = get_admin_token(client)
-
-        create = client.post(
-            "/school",
-            json={
-                "name": "待删除大学",
-                "city": "广州",
-                "student_count": 3000
-            },
-            headers={
-                "Authorization": f"Bearer {token}"
-            }
-        )
-
-        school_id = create.json()["data"]["id"]
-
-        response = client.delete(
-            f"/school/{school_id}",
-            headers={
-                "Authorization": f"Bearer {token}"
-            }
-        )
-
-        print(response.json())
-
-        assert response.status_code == 200
-
-        assert response.json()["message"] == "删除成功"
 
 
 def test_delete_school(client):
